@@ -1,34 +1,61 @@
-# 🎮 Unbeatable Tic-Tac-Toe Game (C++)
+# Tic-Tac-Toe (C++)
 
-A Command-Line Interface (CLI) implementation of the classic **Tic-Tac-Toe** game written in C++. The game features an AI opponent powered by the **Minimax Algorithm**, making it completely unbeatable!
+A command-line Tic-Tac-Toe game written in C++. You play **X** against a
+computer opponent (**O**) that uses the minimax algorithm, so it never
+loses — the best result you can get is a draw.
 
----
+## Features
 
-## Key Features
+- **Unbeatable computer opponent** — minimax evaluates every possible move
+  and always picks an optimal one
+- **Choice of first move** — go first as X, or let the computer start
+- **Clear board display** — empty cells show their number (1–9), so you
+  always know what to type
+- **Input validation** — out-of-range moves, occupied cells, and
+  non-numeric input are rejected with a message instead of crashing
+- **Replay** — play as many rounds as you want without restarting
 
-*  Smart AI Opponent:** Uses the Minimax decision-making algorithm to analyze all possible moves and ensure optimal gameplay.
-*  Dynamic Board Interface:** Displays cell numbers dynamically to make moves effortless.
-*  Replay System:** Play as many rounds as you want without restarting the executable.
-*  Input Validation:** Prevents invalid user inputs (out-of-bound choices or overwriting occupied positions).
-*  Choice of First Move:** Choose whether you want to move first (`X`) or let the computer start (`O`).
+## How to play
 
----
+Cells are numbered like a phone keypad:
 
-## Tech Stack & Concepts Used
+```text
+ 1 | 2 | 3
+ ---+---+---
+ 4 | 5 | 6
+ ---+---+---
+ 7 | 8 | 9
+```
 
-* Language: C++11 (or higher)
-* Standard Libraries: `<iostream>`, `<vector>`, `<limits>`, `<cstdlib>`
-* Algorithms: Minimax Algorithm (Artificial Intelligence / Decision Theory)
+On your turn, type the number of an empty cell and press Enter.
 
----
+## Build and run
 
-## How to Run the Game
-
-### 1. Prerequisites
-Make sure you have a C++ compiler installed (such as `g++` via MinGW on Windows, or GCC on Linux/macOS).
-
-### 2. Compilation
-Open your terminal/command prompt, navigate to the directory where `tictactoe.cpp` is located, and run:
+You need a C++ compiler such as `g++` (GCC/MinGW) or Clang. From the
+repository root:
 
 ```bash
-g++ -o tictactoe tictactoe.cpp
+g++ -std=c++17 -Wall -Wextra -O2 -o ticTacToeGame ProjectsByUsingCPP/ticTacToeGame.cpp
+./ticTacToeGame
+```
+
+On Windows (MinGW), compile the same way and run `ticTacToeGame.exe`
+instead of `./ticTacToeGame`.
+
+## Project structure
+
+```text
+ProjectsByUsingCPP/
+  ticTacToeGame.cpp   # the whole game: board, minimax AI, input handling
+```
+
+## Tech
+
+- Language: C++17
+- Standard library only: `<iostream>`, `<vector>`, `<algorithm>`, `<limits>`, `<string>`
+- Algorithm: minimax (game-tree search with depth-aware scoring, so the
+  computer wins as fast as possible and delays a loss as long as possible)
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -1,19 +1,12 @@
-.vscode/
-BasicForAll/
-Code Cheif/
-CodeForces/
-CodeWithHarry/
-CP_Start/
-DailyPracticeCode/
-DSA_Series_2026/
-DSA_With_Shradha_.../
-hackerrank/
-HiteshCodeAurChai/
-OOP_ExcerciseToDo/
-RandomPractice/
-STL_Basic/
-STLPracticeForCP/
-Toph/
-vscode/
-
+# Compiled binaries
+ticTacToeGame
+ticTacToeGame.exe
+a.out
 *.exe
+*.out
+*.o
+*.obj
+
+# Editor / OS files
+.vscode/
+.DS_Store

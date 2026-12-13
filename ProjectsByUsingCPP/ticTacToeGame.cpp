@@ -1,17 +1,18 @@
 /*
     Tic-Tac-Toe (Human vs Unbeatable Computer)
     -------------------------------------------
-    Compile : g++ -o tictactoe tictactoe.cpp
-    Run     : ./tictactoe
+    Compile : g++ -std=c++17 -Wall -Wextra -o ticTacToeGame ProjectsByUsingCPP/ticTacToeGame.cpp
+    Run     : ./ticTacToeGame
 
     You play 'X', the computer plays 'O' and uses the Minimax
     algorithm, so it never loses (best you can do is a draw).
 */
 
+#include <algorithm>
 #include <iostream>
-#include <vector>
 #include <limits>
-#include <cstdlib>
+#include <string>
+#include <vector>
 using namespace std;
 
 const char HUMAN = 'X';
@@ -39,7 +40,7 @@ void printBoard() {
 
 // Returns HUMAN, COMPUTER, 'D' (draw) or 0 (game not over)
 char checkWinner() {
-    int lines[8][3] = {
+    const int lines[8][3] = {
         {0,1,2},{3,4,5},{6,7,8}, // rows
         {0,3,6},{1,4,7},{2,5,8}, // cols
         {0,4,8},{2,4,6}          // diagonals
@@ -81,6 +82,8 @@ int minimax(int depth, bool isMaximizing) {
     }
 }
 
+// Returns the best cell index (0-8) for the computer,
+// or -1 if there is no empty cell.
 int bestMove() {
     int bestVal = numeric_limits<int>::min();
     int move = -1;
@@ -99,10 +102,28 @@ int bestMove() {
 }
 
 void announceResult(char result) {
-    printBoard();
     if (result == HUMAN) cout << "You win! Impressive -- the AI slipped up.\n";
     else if (result == COMPUTER) cout << "Computer wins! Better luck next time.\n";
     else cout << "It's a draw!\n";
+}
+
+// Ask a yes/no question until the player answers y or n.
+// Returns false if input ends (EOF) before a valid answer.
+bool askYesNo(const char *question, bool &answer) {
+    while (true) {
+        cout << question;
+        string reply;
+        if (!(cin >> reply)) return false; // no more input (e.g. EOF)
+        if (reply == "y" || reply == "Y" || reply == "yes" || reply == "Yes") {
+            answer = true;
+            return true;
+        }
+        if (reply == "n" || reply == "N" || reply == "no" || reply == "No") {
+            answer = false;
+            return true;
+        }
+        cout << "Please answer y or n.\n";
+    }
 }
 
 int main() {
@@ -110,16 +131,13 @@ int main() {
     cout << "Enter a number 1-9 to place your mark:\n";
     cout << " 1 | 2 | 3 \n ---+---+---\n 4 | 5 | 6 \n ---+---+---\n 7 | 8 | 9 \n";
 
-    char playAgain = 'y';
-    while (playAgain == 'y' || playAgain == 'Y') {
+    bool playAgain = true;
+    while (playAgain) {
         fill(board.begin(), board.end(), EMPTY);
-        bool humanTurn = true;
 
         // Ask who goes first
-        cout << "\nDo you want to go first? (y/n): ";
-        char first;
-        if (!(cin >> first)) break; // no more input (e.g. EOF)
-        humanTurn = (first == 'y' || first == 'Y');
+        bool humanTurn = true;
+        if (!askYesNo("\nDo you want to go first? (y/n): ", humanTurn)) break;
 
         while (true) {
             printBoard();
@@ -134,7 +152,8 @@ int main() {
                 cout << "Your move (1-9): ";
                 if (!(cin >> choice)) {
                     if (cin.eof()) { cout << "\nNo more input, exiting.\n"; return 0; }
-                    cin.clear(); cin.ignore(10000, '\n');
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     cout << "Please enter a number.\n";
                     continue;
                 }
@@ -147,13 +166,13 @@ int main() {
             } else {
                 cout << "Computer is thinking...\n";
                 int move = bestMove();
+                if (move == -1) break; // no empty cell; should not happen
                 board[move] = COMPUTER;
             }
             humanTurn = !humanTurn;
         }
 
-        cout << "Play again? (y/n): ";
-        if (!(cin >> playAgain)) break; // no more input (e.g. EOF)
+        if (!askYesNo("Play again? (y/n): ", playAgain)) break;
     }
 
     cout << "Thanks for playing!\n";
