@@ -1,4 +1,15 @@
-# Tic-Tac-Toe (C++)
+<p align="center">
+  <img src="assets/logo.svg" alt="Tic-Tac-Toe" width="160">
+</p>
+
+<h1 align="center">Tic-Tac-Toe</h1>
+
+<p align="center">
+  <b>Unbeatable Tic-Tac-Toe in C++ using minimax</b><br>
+  Minimax opponent · Input validation · Replay
+</p>
+
+---
 
 A command-line Tic-Tac-Toe game written in C++. You play **X** against a
 computer opponent (**O**) that uses the minimax algorithm, so it never
