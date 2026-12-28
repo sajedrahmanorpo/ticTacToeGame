@@ -9,6 +9,22 @@
   Minimax opponent · Input validation · Replay
 </p>
 
+<p align="center">
+  English
+</p>
+
+<p align="center">
+  <img alt="C++" src="https://img.shields.io/badge/C++-00599C">
+  <img alt="minimax" src="https://img.shields.io/badge/minimax-20303c">
+</p>
+
+<p align="center">
+  <a href="https://github.com/sajedrahmanorpo/ticTacToeGame/archive/refs/heads/main.zip">
+    <img alt="Download ZIP" src="https://img.shields.io/badge/Download%20ZIP-e4573d?style=for-the-badge">
+  </a>
+</p>
+
+
 ---
 
 A command-line Tic-Tac-Toe game written in C++. You play **X** against a
